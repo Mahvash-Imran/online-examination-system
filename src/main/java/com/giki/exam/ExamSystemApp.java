@@ -17,6 +17,7 @@ import com.giki.exam.util.NamedThreadFactory;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
@@ -117,7 +118,7 @@ public final class ExamSystemApp {
     /** Each student answers with a different level of accuracy; some students press Submit twice. */
     private static List<Submission> buildSubmissions(List<Question> questions) {
         Random random = new Random(2023294);
-        List<Submission> sheets = new java.util.ArrayList<>();
+        List<Submission> sheets = new ArrayList<>();
         for (int i = 1; i <= STUDENT_COUNT; i++) {
             Map<String, String> answers = new HashMap<>();
             answers.put("Q1", random.nextInt(10) < 8 ? "CompletableFuture" : "Thread");
