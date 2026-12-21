@@ -83,7 +83,7 @@ public class SubmissionPipeline {
         synchronized (futures) {
             snapshot = new ArrayList<>(futures);
         }
-        CompletableFuture.allOf(snapshot.toArray(new CompletableFuture[0])).join();
+        CompletableFuture.allOf(snapshot.toArray(new CompletableFuture<?>[0])).join();
         return snapshot.stream().map(CompletableFuture::join).toList();
     }
 }
